@@ -1,0 +1,26 @@
+{{- $images := split (.Get "images") "," -}}
+{{- $captions := split (.Get "captions") "|" -}}
+{{- $id := .Get "id" | default "research-fieldwork-gallery" -}}
+<section class="research-intro-gallery" aria-label="Research introduction and fieldwork photographs">
+  <div class="research-intro-copy">
+    {{ .Inner | markdownify }}
+  </div>
+  <div class="research-gallery" id="{{ $id }}" aria-roledescription="carousel" aria-label="Fieldwork photographs">
+    <div class="research-gallery-viewport">
+      {{- range $i, $image := $images }}
+        <figure class="research-gallery-slide{{ if eq $i 0 }} is-active{{ end }}" aria-hidden="{{ if eq $i 0 }}false{{ else }}true{{ end }}">
+          <img src="{{ strings.TrimSpace $image }}" alt="{{ index $captions $i | default "Forest ecology fieldwork" }}" {{ if ne $i 0 }}loading="lazy"{{ end }}>
+          <figcaption>{{ index $captions $i | default "Forest ecology fieldwork" }}</figcaption>
+        </figure>
+      {{- end }}
+    </div>
+    <button class="research-gallery-arrow research-gallery-prev" type="button" aria-label="Previous photograph">‹</button>
+    <button class="research-gallery-arrow research-gallery-next" type="button" aria-label="Next photograph">›</button>
+    <div class="research-gallery-controls" aria-label="Choose photograph">
+      {{- range $i, $image := $images }}
+        <button class="research-gallery-dot{{ if eq $i 0 }} is-active{{ end }}" type="button" data-slide="{{ $i }}" aria-label="Show photograph {{ add $i 1 }}" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}"></button>
+      {{- end }}
+    </div>
+  </div>
+</section>
+

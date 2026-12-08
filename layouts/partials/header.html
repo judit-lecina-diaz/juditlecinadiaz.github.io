@@ -1,0 +1,8 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href="{{ site.Home.RelPermalink }}">Judit Lecina-Diaz</a>
+    <nav aria-label="Main navigation">
+      {{ range site.Menus.main }}<a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
+    </nav>
+  </div>
+</header>

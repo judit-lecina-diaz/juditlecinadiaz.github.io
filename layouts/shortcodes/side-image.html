@@ -1,0 +1,8 @@
+<div class="research-approach-layout">
+  <div class="research-approach-text">
+    {{ .Inner | markdownify }}
+  </div>
+  <div class="research-approach-image">
+    <img src="{{ .Get "src" }}" alt="{{ .Get "alt" }}">
+  </div>
+</div>
